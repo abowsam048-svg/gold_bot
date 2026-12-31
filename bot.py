@@ -12,7 +12,7 @@ SYMBOL = "GC=F"
 TIMEFRAME = "15m"
 
 def send_telegram(message):
-    url = f"https://telegram.org{TOKEN}/sendMessage"
+    url = "https://api." + "telegram.org" + "/bot" + str(TOKEN) + "/sendMessage"
     payload = {"chat_id": CHAT_ID, "text": message, "parse_mode": "Markdown"}
     requests.post(url, json=payload)
 
